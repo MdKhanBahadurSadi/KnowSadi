@@ -396,3 +396,182 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:2
   .marquee-track{animation:none;flex-wrap:wrap;width:auto}
   .grain,.cursor-glow{display:none}
 }
+
+/* ============================================================
+   ROUND 2 — cinematic motion layer
+   One motion language: expo-out entrances, springy micro-interactions,
+   transform/opacity only. Tokens first, then components.
+   ============================================================ */
+:root{
+  --ease-out:cubic-bezier(.16,1,.3,1);          /* expo-out: entrances */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);   /* gentle overshoot: micro */
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+  --dur-1:.28s; --dur-2:.55s; --dur-3:.95s;
+  --stagger:55ms;
+}
+
+/* engineering grid light-field behind everything */
+.aurora::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(163,255,205,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(163,255,205,.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(900px 620px at 72% 18%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(900px 620px at 72% 18%,#000 0%,transparent 72%)}
+
+/* refined scroll progress: transform, not width */
+.progress{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ---------- nav: entrance + sliding indicator ---------- */
+@keyframes navIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.nav-wrap{animation:navIn var(--dur-3) var(--ease-out) both}
+.nav-links{position:relative}
+.nav-ind{position:absolute;top:50%;left:0;height:38px;border-radius:999px;pointer-events:none;
+  background:rgba(61,255,176,.13);border:1px solid rgba(61,255,176,.35);
+  transform:translateY(-50%);opacity:0;
+  transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out),opacity var(--dur-1)}
+.nav-links a{transition:color var(--dur-1)}
+.nav-links a:hover{background:transparent}
+@media(max-width:920px){.nav-ind{display:none}}
+
+/* ---------- hero entrance timeline ---------- */
+@keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-bn{animation:heroUp var(--dur-3) var(--ease-out) .05s both}
+.role-line{animation:heroUp var(--dur-3) var(--ease-out) .55s both}
+.hero p.lead{animation:heroUp var(--dur-3) var(--ease-out) .68s both}
+.hero-ctas{animation:heroUp var(--dur-3) var(--ease-out) .8s both}
+.hero-meta{animation:heroUp var(--dur-3) var(--ease-out) .92s both}
+/* per-character name reveal (JS splits; line mask already in round 1) */
+.hero h1 .char{display:inline-block;transform:translateY(112%) rotate(4deg);opacity:0;
+  transition:transform 1.05s var(--ease-out),opacity .7s ease;
+  transition-delay:calc(var(--ci,0)*38ms + 120ms);will-change:transform}
+.hero h1 .grad .char{background:linear-gradient(100deg,#fff 5%,var(--mint) 48%,var(--gold) 95%);
+  background-size:520% 100%;background-position:calc(var(--ci,0)*16%) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+body.ready .hero h1 .char{transform:none;opacity:1}
+.hero h1 .line>span{animation:none} /* char timeline replaces round-1 rise */
+/* portrait: clip-mask reveal + slow settle */
+@keyframes portraitIn{from{clip-path:inset(12% 8% 12% 8% round 30px);opacity:0}
+  to{clip-path:inset(0 0 0 0 round 30px);opacity:1}}
+.portrait{animation:portraitIn 1.25s var(--ease-out) .35s both}
+.portrait img{animation:imgSettle 1.6s var(--ease-out) .35s both}
+@keyframes imgSettle{from{transform:scale(1.14)}to{transform:scale(1)}}
+/* parallax depth layers (JS lerps --px/--py on .hero, range -1..1) */
+.big-bn{transform:translate3d(calc(var(--px,0)*-22px),calc(var(--py,0)*-14px),0)}
+.portrait{translate:calc(var(--px,0)*10px) calc(var(--py,0)*7px)}
+@keyframes floaty{50%{transform:translate(calc(var(--px,0)*16px),calc(var(--py,0)*11px - 12px))}}
+.badge-a,.badge-b{transform:translate(calc(var(--px,0)*16px),calc(var(--py,0)*11px))}
+/* scroll indicator: line + travelling dot */
+.scroll-hint::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 10px var(--mint);animation:dotDrop 1.8s var(--ease-inout) infinite}
+@keyframes dotDrop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+
+/* ---------- section title word reveal ---------- */
+.w-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.w-mask .w{display:inline-block;transform:translateY(112%) rotate(2deg);
+  transition:transform .95s var(--ease-out);transition-delay:calc(var(--wi,0)*var(--stagger))}
+.in .w-mask .w,.w-mask.in .w{transform:none}
+.js .sec-title.reveal,.js .page-hero h1.reveal{transform:none} /* words carry the motion */
+
+/* ---------- buttons: fill sweep + spring ---------- */
+.btn{position:relative;isolation:isolate;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-2) var(--ease-out)}
+.btn:hover::before{transform:scaleX(1)}
+.btn-primary::before{background:linear-gradient(120deg,var(--gold),var(--gold-2))}
+.btn-ghost::before{background:rgba(61,255,176,.16)}
+.btn:active{scale:.97}
+.magnetic{transition:box-shadow var(--dur-1),background var(--dur-1)}
+.magnetic.springing{transition:transform .7s var(--ease-spring),box-shadow var(--dur-1)}
+
+/* ---------- project cards: spotlight border, shine, depth ---------- */
+.proj{transition:border-color var(--dur-1),box-shadow var(--dur-2) var(--ease-out),opacity .45s var(--ease-out)}
+.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(61,255,176,.85),rgba(245,200,107,.35) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .4s}
+.proj:hover::after,.proj:focus-within::after{opacity:1}
+.proj::before{background:
+  radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(61,255,176,.13),transparent 65%),
+  linear-gradient(115deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);
+  background-size:100% 100%,260% 100%;background-position:0 0,120% 0;
+  transition:opacity .35s,background-position .9s var(--ease-out)}
+.proj:hover::before{background-position:0 0,-60% 0}
+.proj .top,.proj h3,.proj .tags,.proj .go{transform:translateZ(26px)}
+.proj p,.proj ul,.proj .limit{transform:translateZ(14px)}
+.proj .tag{transition:transform var(--dur-2) var(--ease-spring),background var(--dur-1),border-color var(--dur-1)}
+.proj:hover .tag{transform:translateY(-3px)}
+.proj:hover .tag:nth-child(2){transition-delay:45ms}
+.proj:hover .tag:nth-child(3){transition-delay:90ms}
+.proj:hover .tag:nth-child(4){transition-delay:135ms}
+.proj:hover .tag:nth-child(5){transition-delay:180ms}
+.proj:focus-within{border-color:var(--line-2);box-shadow:0 24px 54px rgba(0,0,0,.4)}
+.proj.fading{opacity:0;transform:translateY(14px) scale(.985)}
+.chip{transition:color var(--dur-1),border-color var(--dur-1),background var(--dur-1),transform var(--dur-1) var(--ease-spring)}
+.chip:active{transform:scale(.95)}
+
+/* animated underlines */
+.proj .go,.foot ul a{background:linear-gradient(currentColor,currentColor) left bottom/0% 1.5px no-repeat;
+  transition:background-size var(--dur-2) var(--ease-out),color var(--dur-1),padding-left var(--dur-1)}
+.proj .go:hover,.foot ul a:hover{background-size:100% 1.5px;text-decoration:none}
+
+/* ---------- timeline: line draws with scroll ---------- */
+.timeline::after{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline::before{z-index:1;transform:scaleY(var(--tl,1));transform-origin:top}
+.t-item{z-index:2}
+
+/* ---------- engineering detail: terminal + agent diagram ---------- */
+.eng-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem;align-items:stretch}
+@media(max-width:920px){.eng-grid{grid-template-columns:1fr}}
+.terminal{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.term-head{display:flex;align-items:center;gap:.45rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);
+  background:rgba(3,14,9,.6)}
+.term-head i{width:11px;height:11px;border-radius:50%}
+.term-head i:nth-child(1){background:#ff5f57}.term-head i:nth-child(2){background:#febc2e}.term-head i:nth-child(3){background:#28c840}
+.term-head span{margin-left:.6rem;font-size:.8rem;color:var(--faint);letter-spacing:.12em}
+.term-body{padding:1.3rem 1.4rem 1.6rem;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.92rem;line-height:1.9;flex:1}
+.term-body .cmd{color:var(--ink)}
+.term-body .cmd::before{content:"$ ";color:var(--mint);font-weight:700}
+.term-body .out{color:var(--muted);padding-left:1.15rem}
+.term-body .out b{color:var(--gold-2);font-weight:600}
+.term-body .tline{white-space:pre-wrap;word-break:break-word}
+.diagram{padding:clamp(1.6rem,3.5vw,2.4rem)}
+.diagram svg{width:100%;height:auto;display:block;margin-top:1rem}
+.diagram .node-box{fill:rgba(61,255,176,.06);stroke:rgba(163,255,205,.35);rx:14}
+.diagram .node-box.gold{fill:rgba(245,200,107,.07);stroke:rgba(245,200,107,.45)}
+.diagram text{fill:var(--ink);font-family:var(--font-body);font-size:15px;font-weight:600}
+.diagram .sub{fill:var(--muted);font-size:11.5px;font-weight:400}
+.diagram .wire{fill:none;stroke:rgba(120,255,195,.4);stroke-width:1.6;stroke-dasharray:5 7;
+  animation:flow 1.4s linear infinite}
+.diagram .wire.gold{stroke:rgba(245,200,107,.5)}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.diagram .pulse-dot{fill:var(--mint);animation:nodePulse 2.4s ease-in-out infinite}
+@keyframes nodePulse{50%{opacity:.25}}
+
+/* copy button success morph */
+.copy-btn{transition:background var(--dur-1),color var(--dur-1),border-color var(--dur-1),transform var(--dur-2) var(--ease-spring)}
+.copy-btn.copied{background:linear-gradient(120deg,var(--mint),#8dffd2);color:#03240f;border-color:transparent;transform:scale(1.08)}
+
+/* contact / skill / pref cards get the spotlight treatment too */
+.contact-card,.skill-card,.pref,.stat{position:relative}
+.contact-card::after,.skill-card::after,.pref::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(61,255,176,.7),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.contact-card:hover::after,.skill-card:hover::after,.pref:hover::after{opacity:1}
+
+@media(pointer:coarse){
+  .proj .top,.proj h3,.proj .tags,.proj .go,.proj p{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .char,.w-mask .w{transform:none;opacity:1}
+  .portrait,.portrait img,.nav-wrap{animation:none}
+  .diagram .wire,.diagram .pulse-dot{animation:none}
+  .btn::before{display:none}
+}
+.term-body .tline{transition:opacity .45s ease}
+.grad .w{background:linear-gradient(100deg,#fff 5%,var(--mint) 48%,var(--gold) 95%);
+  background-size:340% 100%;background-position:calc(var(--wi,0)*14%) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
