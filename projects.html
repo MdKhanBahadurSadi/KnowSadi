@@ -1,474 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Khan Bahadur Sadi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></link>
-    <style>
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #3b82f6;
-            --accent-color: #fcd34d;
-            --text-color-light: #e0e7ff;
-            --bg-deep: #0f172a;
-            --bg-medium: #1e293b;
-            --card-bg: rgba(30, 41, 59, 0.7);
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            
-            background: radial-gradient(circle at top left, #1e3a8a 0%, #1e293b 80%);
-            color: var(--text-color-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-        
-        #background-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-        
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            color: var(--text-color-light);
-            font-weight: 500;
-            position: relative;
-        }
-        
-        .nav-link:hover {
-            color: var(--accent-color);
-            background-color: rgba(252, 211, 77, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        .nav-link.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.5);
-            font-weight: 600;
-            transform: translateY(-1px);
-        }
-        
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 1.5rem;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-        }
-
-        .project-card {
-            border-top: 5px solid transparent;
-            border-image: linear-gradient(90deg, var(--primary-color), var(--accent-color)) 1;
-            transition: all 0.5s ease;
-        }
-
-        .project-card:hover {
-            border-image: linear-gradient(90deg, var(--accent-color), var(--secondary-color)) 1;
-            transform: scale(1.02);
-        }
-
-        .limitation-list li::marker {
-            content: '⚠️ ';
-            color: #fca5a5;
-        }
-        
-        .tech-tag {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--bg-deep);
-            background-color: var(--accent-color);
-        }
-
-        .tech-tag.java { background-color: #dc3939; color: white; }
-        .tech-tag.flutter { background-color: #0288d1; color: white; }
-        .tech-tag.iot { background-color: #2ecc71; color: white; }
-        .tech-tag.web { background-color: #f1c40f; color: var(--bg-deep); }
-
-
-        .section-title {
-            position: relative;
-            display: inline-block;
-            color: var(--accent-color);
-            padding-bottom: 0.75rem;
-        }
-        
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
-            border-radius: 4px;
-            transform-origin: left;
-            animation: underline-grow 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        
-        @keyframes underline-grow {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-        
-        .fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        
-        @keyframes fade-in-up {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .slide-in-left {
-            animation: slide-in-left 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        
-        @keyframes slide-in-left {
-            from { opacity: 0; transform: translateX(-40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #a5b4fc, #9333ea, #fcd34d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Khan Bahadur Sadi</title>
+<meta name="description" content="BhashaForge, Shakkho, BornoBoonon, AEGISCORE AI, Repo Autopsy, AppaPDF, Baper Rasta, TourSense — Sadi's 12 Projects in 12 Months, plus earlier work with honest limitations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Khan Bahadur Sadi">
+<meta property="og:description" content="12 Projects in 12 Months: Bengali AI, agents, apps and a drivable Khulna.">
+<meta property="og:url" content="https://www.mdkhanbahadursadi.ami.bd/projects.html">
+<meta property="og:image" content="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04120c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2304120c'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%233dffb0' font-family='sans-serif' font-weight='bold'%3E%E0%A6%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <canvas id="background-canvas"></canvas>
-    
-    <div class="container mx-auto p-4 md:p-8 flex-grow">
-        <nav class="flex justify-center items-center py-4 mb-10 rounded-xl px-4 bg-bg-medium bg-opacity-90 backdrop-blur-xl shadow-2xl sticky top-4 z-40 transition-all duration-300" id="main-nav">
-            <ul class="flex space-x-1 sm:space-x-3 flex-wrap justify-center text-sm md:text-base">
-                <li><a href="home.html" class="nav-link" data-id="about">
-                    <i class="fas fa-id-card"></i>
-                    <span>About</span>
-                </a></li>
-                <li><a href="preferences.html" class="nav-link" data-id="personal-info">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Personal Preferences</span>
-                </a></li>
-                <li><a href="skills.html" class="nav-link" data-id="education">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Skills</span>
-                </a></li>
-                <li><a href="projects.html" class="nav-link active" data-id="projects">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>Projects</span>
-                </a></li>
-                <li><a href="contact.html" class="nav-link" data-id="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a></li>
-            </ul>
-        </nav>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"><span lang="bn">সাদি</span></div>
 
-        <header class="text-center py-16 px-4 rounded-3xl shadow-3xl bg-gradient-to-br from-blue-800/80 to-teal-900/80 mb-16 fade-in-up" data-delay="0.2">
-            <h1 class="text-6xl md:text-8xl font-extrabold text-white leading-tight mb-4 tracking-tight">
-                <span class="gradient-text">My Portfolio of Work</span>
-            </h1>
-            <p class="text-xl md:text-3xl text-blue-200">
-                Showcasing a selection of my work and personal endeavors.
-            </p>
-        </header>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="home.html"><span class="bn" lang="bn">সাদি</span><small>SADI<b>.</b></small></a>
+    <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><i></i></button>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
 
-        <main class="space-y-12">
-            
-            <section id="featured-projects" class="card p-8 md:p-12 rounded-3xl slide-in-left" data-delay="0.4">
-                <h2 class="text-4xl font-bold mb-10 section-title">Featured Projects</h2>
-                
-                <div class="space-y-10">
-                    
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-xl hover:shadow-2xl transition duration-500 hover:border-l-8 border-yellow-400">
-                        <div class="flex items-center space-x-4 mb-4">
-                            <i class="fas fa-mobile-alt text-4xl text-yellow-400"></i>
-                            <h3 class="text-3xl font-bold text-yellow-300">GhorBondhu – Local Service Booking App</h3>
-                        </div>
-                        <p class="text-gray-300 italic mb-4">"GhorBondhu" is a user-friendly mobile application created to connect people within a community by making local service booking easier, faster, and more organized.</p>
-                        
-                        <div class="mb-4">
-                            <span class="tech-tag flutter"><i class="fas fa-mobile-alt mr-1"></i> Flutter / Dart</span>
-                            <span class="tech-tag iot" style="background-color: #f7931e;"><i class="fas fa-database mr-1"></i> Firebase</span>
-                        </div>
-
-                        <ul class="list-disc list-inside space-y-2 text-gray-200 pl-4">
-                            <li><strong class="text-white">Secure Login System:</strong> Email/Password authentication with **Email Verification** for a trusted user base.</li>
-                            <li><strong class="text-white">Dynamic Newsfeed:</strong> Real-time feed to browse services, including title, description, price, and contact info.</li>
-                            <li><strong class="text-white">Service Posting Form:</strong> Allows any user to easily post a service they are offering.</li>
-                            <li><strong class="text-white">Order Now Feature:</strong> Instant request mechanism for a smooth and interactive booking process.</li>
-                        </ul>
-                        <p class="mt-4 text-sm text-green-400 font-semibold">✅ Status: MVP completed, includes splash screen, auth system, and live data loading.</p>
-                    </div>
-
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-xl hover:shadow-2xl transition duration-500 hover:border-l-8 border-yellow-400">
-                        <div class="flex items-center space-x-4 mb-4">
-                            <i class="fas fa-globe text-4xl text-yellow-400"></i>
-                            <h3 class="text-3xl font-bold text-yellow-300">GhorBondhu Website – Digital Service Platform</h3>
-                        </div>
-                        <p class="text-gray-300 italic mb-4">The web version of the GhorBondhu app, a responsive platform to help people find or offer everyday services within their community.</p>
-                        
-                        <div class="mb-4">
-                            <span class="tech-tag web"><i class="fab fa-html5 mr-1"></i> HTML</span>
-                            <span class="tech-tag web"><i class="fab fa-css3-alt mr-1"></i> CSS</span>
-                            <span class="tech-tag web"><i class="fab fa-php mr-1"></i> PHP</span>
-                        </div>
-
-                        <ul class="list-disc list-inside space-y-2 text-gray-200 pl-4">
-                            <li><strong class="text-white">Email Login with Verification:</strong> Secure sign-up and login process.</li>
-                            <li><strong class="text-white">Live Newsfeed of Services:</strong> Homepage displays real-time service posts.</li>
-                            <li><strong class="text-white">Responsive Design:</strong> Works smoothly on desktop and mobile devices.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="academic-projects" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.6">
-                <h2 class="text-4xl font-bold mb-10 section-title">Academic & Utility Projects </h2>
-                
-                <div class="grid md:grid-cols-2 gap-8">
-                    
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-lg hover:shadow-xl transition duration-500 hover:border-l-8 border-green-500">
-                        <div class="flex items-center space-x-4 mb-3">
-                            <i class="fas fa-tint text-3xl text-green-400"></i>
-                            <h3 class="text-2xl font-semibold text-green-300">HydroVigil: IoT Water Level Monitor</h3>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-3">Project Purpose: Microprocessor and Microcontroller Laboratory (CSE-3102) Course</p>
-
-                        <div class="mb-4">
-                            <span class="tech-tag iot"><i class="fas fa-microchip mr-1"></i> ESP8266</span>
-                            <span class="tech-tag iot"><i class="fas fa-broadcast-tower mr-1"></i> HC-SR04 Sensor</span>
-                        </div>
-
-                        <h4 class="text-lg font-bold text-red-300 mb-2">Limitations:</h4>
-                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 limitation-list">
-                            <li>Sensor Accuracy (Turbulence/Foam)</li>
-                            <li>Limited Range (2cm to 400cm)</li>
-                            <li>Wi-Fi Dependency for notifications</li>
-                            <li>Data Security (Lack of Encryption)</li>
-                            <li>Scalability Challenges</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-lg hover:shadow-xl transition duration-500 hover:border-l-8 border-green-500">
-                        <div class="flex items-center space-x-4 mb-3">
-                            <i class="fas fa-tablet-alt text-3xl text-green-400"></i>
-                            <h3 class="text-2xl font-semibold text-green-300">HydroVigil App: Data Viewer</h3>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-3">Project Purpose: Microprocessor and Microcontroller Laboratory (CSE-3102) Course</p>
-
-                        <div class="mb-4">
-                            <span class="tech-tag java"><i class="fab fa-java mr-1"></i> Java</span>
-                            <span class="tech-tag iot" style="background-color: #f7931e;"><i class="fas fa-database mr-1"></i> Firebase</span>
-                        </div>
-
-                        <p class="text-gray-400 text-sm mt-2">A dedicated mobile application to display the real-time data collected by the HydroVigil IoT system.</p>
-                        <h4 class="text-lg font-bold text-red-300 mt-3 mb-1">Limitation:</h4>
-                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 limitation-list">
-                            <li>Totally IoT-based dependency.</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-lg hover:shadow-xl transition duration-500 hover:border-l-8 border-red-500">
-                        <div class="flex items-center space-x-4 mb-3">
-                            <i class="fas fa-chalkboard-teacher text-3xl text-red-400"></i>
-                            <h3 class="text-2xl font-semibold text-red-300">NWU My Class: Class Management</h3>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-3">Project Purpose: Software Development (CSE-2200) Course</p>
-
-                        <div class="mb-4">
-                            <span class="tech-tag java"><i class="fab fa-java mr-1"></i> Java</span>
-                        </div>
-
-                        <p class="text-gray-400 text-sm mt-2">An Android application for managing class-related information and activities.</p>
-                        <h4 class="text-lg font-bold text-red-300 mt-3 mb-1">Limitation:</h4>
-                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 limitation-list">
-                            <li>No external database was used.</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-card p-6 rounded-xl bg-bg-medium shadow-lg hover:shadow-xl transition duration-500 hover:border-l-8 border-red-500">
-                        <div class="flex items-center space-x-4 mb-3">
-                            <i class="fas fa-phone-alt text-3xl text-red-400"></i>
-                            <h3 class="text-2xl font-semibold text-red-300">Helo Apa: Audio Calling App </h3>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-3">Project Purpose: Personal Practice</p>
-
-                        <div class="mb-4">
-                            <span class="tech-tag java"><i class="fab fa-java mr-1"></i> Java</span>
-                            <span class="tech-tag iot" style="background-color: #f7931e;"><i class="fas fa-database mr-1"></i> Firebase</span>
-                        </div>
-
-                        <p class="text-gray-400 text-sm mt-2">An application developed to practice building a functional audio calling feature.</p>
-                        <h4 class="text-lg font-bold text-red-300 mt-3 mb-1">Limitation:</h4>
-                        <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 limitation-list">
-                            <li>Database size is too small for a production environment.</li>
-                        </ul>
-                    </div>
-                    
-                </div>
-            </section>
-        </main>
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="ghost-bn" lang="bn" aria-hidden="true">প্রজেক্ট</div>
+      <p class="eyebrow reveal in">12 Projects in 12 Months</p>
+      <h1 class="reveal in" style="--d:.08s">Built in Khulna.<br><span class="grad">Shipped in public.</span></h1>
+      <p class="lead reveal in" style="--d:.16s">Bengali AI, evidence-grounded agents, apps and games — each one real, each one honest about its current state. Filter by flavour:</p>
+      <div class="filters reveal in" style="--d:.24s" role="group" aria-label="Filter projects">
+        <button class="chip on" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="ai">AI &amp; Bangla</button>
+        <button class="chip" type="button" data-filter="apps">Apps &amp; Web</button>
+        <button class="chip" type="button" data-filter="games">Games &amp; Worlds</button>
+        <button class="chip" type="button" data-filter="earlier">Earlier work</button>
+      </div>
     </div>
-    
-    <footer class="text-center py-6 mt-16 bg-bg-medium border-t border-white/10">
-        <p class="text-sm text-gray-400">&copy; 2025 Khan Bahadur Sadi. All Rights Reserved.</p>
-    </footer>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('section, header');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px 0px -10% 0px',
-                threshold: 0.1
-            };
-            
-            const animationObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = 1;
-                        entry.target.style.animationDelay = `${parseFloat(entry.target.getAttribute('data-delay') || 0)}s`;
-                        entry.target.classList.add('animated');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+  </div>
 
-            sections.forEach(section => {
-                animationObserver.observe(section);
-            });
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="grid grid-2">
 
-            const canvas = document.getElementById('background-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const numParticles = 40;
-            
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2 + 0.5;
-                    this.speedX = (Math.random() - 0.5) * 0.3;
-                    this.speedY = (Math.random() - 0.5) * 0.3;
-                    const hue = Math.floor(Math.random() * 40) + 210;
-                    const lightness = Math.floor(Math.random() * 20) + 70;
-                    this.color = `hsl(${hue}, 80%, ${lightness}%)`;
-                }
-                
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    
-                    if (this.x > canvas.width) this.x = 0;
-                    else if (this.x < 0) this.x = canvas.width;
-                    
-                    if (this.y > canvas.height) this.y = 0;
-                    else if (this.y < 0) this.y = canvas.height;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            function initParticles() {
-                particles = [];
-                for (let i = 0; i < numParticles; i++) {
-                    particles.push(new Particle());
-                }
-            }
-            
-            function connectParticles() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a; b < particles.length; b++) {
-                        const dx = particles[a].x - particles[b].x;
-                        const dy = particles[a].y - particles[b].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 120) {
-                            const opacity = 1 - distance / 120;
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.15})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-                
-                connectParticles();
-                requestAnimationFrame(animate);
-            }
-            
-            resizeCanvas();
-            initParticles();
-            animate();
-            
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initParticles();
-            });
-        });
-    </script>
+        <article class="card proj reveal" data-tilt data-cat="ai">
+          <div class="top"><span class="no">PROJECT 12 / 12</span><span class="pill pill-live">Training in progress</span></div>
+          <h3>BhashaForge <span class="bn" lang="bn">— ভাষা ফোর্জ</span></h3>
+          <p>The capstone of the journey: training, alignment and deployment of a Bengali LLM. Continued pretraining on a Bengali Wikipedia corpus, instruction SFT with QLoRA, a data forge with dedup / quality / license ledger, tokenizer-fertility audit, before-and-after Bengali benchmarks, then quantized serving. Shakkho’s verdicts feed it preference pairs; it plugs back into Shakkho as a local brain.</p>
+          <p class="limit">Honest status: the strong training run is in progress — no benchmark claims until the numbers exist.</p>
+          <div class="tags"><span class="tag">QLoRA</span><span class="tag">TRL</span><span class="tag">Qwen2.5-1.5B</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="ai">
+          <div class="top"><span class="no">PROJECT 11 / 12</span><span class="pill pill-done">Shipped</span></div>
+          <h3><span class="bn" lang="bn">সাক্ষ্য</span> Shakkho</h3>
+          <p>A Bengali evidence-courtroom for research: planner, researcher, analyst, red-team and verifier agents put every claim on trial — supported, rejected, or honestly “insufficient evidence” — with an evidence graph and a cited Bangla report. Handles uploaded PDFs, even legacy-font Bangla.</p>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">Multi-agent</span><span class="tag">FastAPI</span><span class="tag">React + TypeScript</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/Shakkho" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="card proj reveal" data-tilt data-cat="ai">
+          <div class="top"><span class="no">FROM SCRATCH</span><span class="pill pill-done">Shipped</span></div>
+          <h3><span class="bn" lang="bn">বর্ণবুনন</span> BornoBoonon</h3>
+          <p>A Bengali language model woven from zero to apply NLP course concepts end-to-end: byte-level BPE tokenizer (8,000 vocab), a pre-norm Transformer of exactly 6,838,784 parameters, hand-written NumPy backprop with gradient checks, AdamW training and perplexity / bits-per-byte evaluation against a trigram baseline.</p>
+          <div class="tags"><span class="tag">Transformer</span><span class="tag">BPE tokenizer</span><span class="tag">NumPy</span><span class="tag">Python</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/BornoBoonon" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="ai">
+          <div class="top"><span class="no">AI SAFETY</span><span class="pill pill-done">Shipped</span></div>
+          <h3>AEGISCORE AI</h3>
+          <p>Evidence-grounded, uncertainty-aware cybersecurity evaluation. Instead of unverified AI vulnerability claims, every finding is <b>verified, rejected, or abstained</b> — agent architecture with LangGraph, ChromaDB embeddings / RAG and Gemini, FastAPI backend, Flutter frontend.</p>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">Flutter</span></div>
+        </article>
+
+        <article class="card proj reveal" data-tilt data-cat="ai apps">
+          <div class="top"><span class="no">DEV TOOL</span><span class="pill pill-done">Shipped</span></div>
+          <h3>Repo Autopsy</h3>
+          <p>An AI codebase investigator: paste a GitHub URL, get an architecture map, dependency graph, API routes, DB schema, bug &amp; security risks, onboarding guide and change-impact analysis. FastAPI backend with a pure-stdlib AST analyzer and TF-IDF retrieval.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">AST analysis</span><span class="tag">RAG</span><span class="tag">Docker</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/Repo-Autopsy" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="apps ai">
+          <div class="top"><span class="no">MOBILE</span><span class="pill pill-done">Shipped</span></div>
+          <h3>AppaPDF</h3>
+          <p>An AI-powered PDF productivity suite for mobile — read, ask and get things done with documents, built with Flutter, Hive local storage and GoRouter navigation.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Hive</span><span class="tag">GoRouter</span></div>
+        </article>
+
+        <article class="card proj reveal" data-tilt data-cat="games">
+          <div class="top"><span class="no">OPEN WORLD</span><span class="pill pill-live">Evolving</span></div>
+          <h3><span class="bn" lang="bn">বাপের রাস্তা</span> Baper Rasta</h3>
+          <p>A free-roam driving game on the <b>real map of Khulna</b> — 4,276 OpenStreetMap roads and 45,749 buildings, a drivable elevated Rupsha Bridge, satellite ground, real place names on facades, clickable map teleport, day/night cycle, rain, passenger missions, GPS navigation, police chase and photo mode.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">OpenStreetMap</span><span class="tag">Vite</span></div>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="apps ai">
+          <div class="top"><span class="no">TRAVEL AI</span><span class="pill pill-done">Shipped</span></div>
+          <h3>TourSense Bangladesh</h3>
+          <p>AI travel companion for Bangladesh: travel-persona matching, destination recommendations with match scores, a what-if trip simulator, spontaneous-trip generator, expense &amp; map analytics and a chat assistant — aurora glassmorphism UI.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Vite</span></div>
+        </article>
+
+        <article class="card proj reveal" data-tilt data-cat="games earlier">
+          <div class="top"><span class="no">SATIRE</span><span class="pill pill-old">Earlier</span></div>
+          <h3><span class="bn" lang="bn">বাপের আকাশ</span> Baper Akash 3D</h3>
+          <p>A heavy political-satire helicopter game — “the last flight”: collect three moon tickets and fly the escape helicopter to the Moon, then land on the pad to win.</p>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">JavaScript</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/Apar-Helecopter" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="apps earlier">
+          <div class="top"><span class="no">EARLIER</span><span class="pill pill-old">MVP completed</span></div>
+          <h3>GhorBondhu — Local Service Booking</h3>
+          <p>“GhorBondhu” connects people within a community by making local service booking easier, faster and more organized — app and web versions.</p>
+          <ul>
+            <li>Secure login with email verification</li>
+            <li>Real-time newsfeed of services with price &amp; contact</li>
+            <li>Service posting form + “Order Now” requests</li>
+            <li>Responsive web platform (HTML / CSS / PHP)</li>
+          </ul>
+          <div class="tags"><span class="tag">Flutter / Dart</span><span class="tag">Firebase</span><span class="tag">PHP</span></div>
+        </article>
+
+        <article class="card proj reveal" data-tilt data-cat="earlier apps">
+          <div class="top"><span class="no">ACADEMIC · CSE-3102</span><span class="pill pill-old">Earlier</span></div>
+          <h3>HydroVigil — IoT Water Level Monitor</h3>
+          <p>Microprocessor &amp; Microcontroller Laboratory project: ESP8266 + HC-SR04 ultrasonic sensor watching water levels, with a companion Java app showing real-time data from Firebase.</p>
+          <p class="limit">Limitations: sensor accuracy in turbulence/foam, 2–400 cm range, Wi-Fi dependency, no encryption, scalability.</p>
+          <div class="tags"><span class="tag">ESP8266</span><span class="tag">HC-SR04</span><span class="tag">Java</span><span class="tag">Firebase</span></div>
+        </article>
+
+        <article class="card proj reveal" style="--d:.08s" data-tilt data-cat="earlier apps">
+          <div class="top"><span class="no">ACADEMIC · CSE-2200</span><span class="pill pill-old">Earlier</span></div>
+          <h3>NWU My Class &amp; Helo Apa</h3>
+          <p><b>NWU My Class</b> — Android class-management app for the Software Development course (Java; no external database). <b>Helo Apa</b> — a functional audio-calling app built for personal practice (Java + Firebase; database too small for production).</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Firebase</span></div>
+        </article>
+
+      </div>
+
+      <div class="card big-cta reveal" style="margin-top:3rem">
+        <p class="eyebrow" style="justify-content:center">Next chapter</p>
+        <h2 style="margin-top:.8rem">The forge is <span class="grad">still hot.</span></h2>
+        <p>BhashaForge training is running. Follow the code, the benchmarks and the honest status updates on GitHub and LinkedIn.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center">
+          <a class="btn btn-primary magnetic" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="big" lang="bn">সাদি</div>
+        <p>MD Khan Bahadur Sadi — building Bengali AI from Khulna, on the banks of the Rupsha.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:khanbahadursadi@gmail.com">khanbahadursadi@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Khan Bahadur Sadi. All rights reserved.</span>
+      <span class="bn" lang="bn">খুলনা থেকে, ভালোবাসা সহ।</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
 </body>
 </html>

@@ -1,478 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khan Bahadur Sadi - Software Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></link>
-    <style>
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #3b82f6;
-            --accent-color: #fcd34d;
-            --text-color-light: #e0e7ff;
-            --bg-deep: #0f172a;
-            --bg-medium: #1e293b;
-            --card-bg: rgba(30, 41, 59, 0.7);
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #1e3a8a 0%, #1e293b 80%);
-            color: var(--text-color-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            z-index: 50;
-        }
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--accent-color));
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-        #background-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 1;
-        }
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            color: var(--text-color-light);
-            font-weight: 500;
-            position: relative;
-        }
-        .nav-link:hover {
-            color: var(--accent-color);
-            background-color: rgba(252, 211, 77, 0.1);
-            transform: translateY(-2px);
-        }
-        .nav-link.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.5);
-            font-weight: 600;
-            transform: translateY(-1px);
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 1.5rem;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-        }
-        .profile-pic {
-            border-radius: 50%;
-            border: 6px solid var(--accent-color);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.5);
-            transition: all 0.5s ease-in-out;
-            object-fit: cover;
-        }
-        .profile-pic:hover {
-            transform: scale(1.05) rotate(1deg);
-            box-shadow: 0 0 0 8px rgba(252, 211, 77, 0.5);
-        }
-        .section-title {
-            position: relative;
-            display: inline-block;
-            color: var(--accent-color);
-            padding-bottom: 0.75rem;
-        }
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
-            border-radius: 4px;
-            transform-origin: left;
-            animation: underline-grow 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        @keyframes underline-grow {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-        .fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        @keyframes fade-in-up {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .slide-in-left {
-            animation: slide-in-left 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        @keyframes slide-in-left {
-            from { opacity: 0; transform: translateX(-40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        .rotate-in {
-            animation: rotate-in 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        @keyframes rotate-in {
-            from {
-                opacity: 0;
-                transform: rotate(-1deg) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: rotate(0deg) scale(1);
-            }
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #a5b4fc, #9333ea, #fcd34d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .hero-subtitle {
-            display: inline-block;
-            font-weight: 400;
-            color: var(--text-color-light);
-            opacity: 0.8;
-            overflow: hidden;
-            border-right: 3px solid var(--accent-color);
-            white-space: nowrap;
-            margin: 0 auto;
-            animation: typing 3s steps(44, end) 1s forwards, blink-caret 0.75s step-end infinite;
-            width: 0;
-        }
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: var(--accent-color) }
-        }
-        .education-table th, .education-table td {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .education-table tr:hover {
-            background-color: rgba(79, 70, 229, 0.1);
-        }
-        .floating {
-            animation: floating 6s ease-in-out infinite;
-        }
-        @keyframes floating {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khan Bahadur Sadi — AI Builder from Khulna</title>
+<meta name="description" content="MD Khan Bahadur Sadi — CSE student at North Western University, Khulna. Building Bengali AI: BhashaForge, Shakkho, BornoBoonon. 12 Projects in 12 Months.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khan Bahadur Sadi — AI Builder from Khulna">
+<meta property="og:description" content="Building Bengali AI from the banks of the Rupsha. 12 Projects in 12 Months.">
+<meta property="og:url" content="https://www.mdkhanbahadursadi.ami.bd/home.html">
+<meta property="og:image" content="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04120c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2304120c'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%233dffb0' font-family='sans-serif' font-weight='bold'%3E%E0%A6%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <div id="scroll-progress">
-        <div class="progress-bar"></div>
-    </div>
-    <canvas id="background-canvas"></canvas>
-    
-    <div class="container mx-auto p-4 md:p-8 flex-grow">
-        <nav class="flex justify-center items-center py-4 mb-10 rounded-xl px-4 bg-bg-medium bg-opacity-90 backdrop-blur-xl shadow-2xl sticky top-4 z-40 transition-all duration-300" id="main-nav">
-            <ul class="flex space-x-1 sm:space-x-3 flex-wrap justify-center text-sm md:text-base">
-                <li><a href="index.html" class="nav-link active" data-id="about">
-                    <i class="fas fa-id-card"></i>
-                    <span>About</span>
-                </a></li>
-                <li><a href="preferences.html" class="nav-link" data-id="personal-info">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Personal Preferences</span>
-                </a></li>
-                <li><a href="skills.html" class="nav-link" data-id="education">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Skills</span>
-                </a></li>
-                <li><a href="projects.html" class="nav-link" data-id="projects">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>Projects</span>
-                </a></li>
-                <li><a href="contact.html" class="nav-link" data-id="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a></li>
-            </ul>
-        </nav>
-        
-        <header class="text-center py-16 px-4 rounded-3xl shadow-3xl bg-gradient-to-br from-indigo-800/80 to-blue-900/80 mb-16 rotate-in">
-            <h1 class="text-6xl md:text-8xl font-extrabold text-white leading-tight mb-4 tracking-tight">
-                <span class="gradient-text">Khan Bahadur Sadi</span>
-            </h1>
-            <p class="text-xl md:text-3xl text-indigo-200">
-                <span class="hero-subtitle">Software Developer | Future Software Engineer</span>
-            </p>
-        </header>
-        
-        <main class="space-y-16">
-            
-            <section id="about" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.2">
-                <h2 class="text-4xl font-bold mb-8 section-title">Profile Summary</h2>
-                <div class="flex flex-col lg:flex-row items-start lg:space-x-12">
-                    <img src="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg" 
-                         onerror="this.onerror=null;this.src='https://placehold.co/300x300/4f46e5/e0e7ff?text=Sadi+KB';"
-                         alt="Profile picture of Khan Bahadur Sadi" 
-                         class="profile-pic w-48 h-48 mb-8 mx-auto lg:mx-0 lg:mb-0 shadow-xl floating">
-                    <div class="text-lg text-white/90 space-y-4">
-                        <p class="text-2xl font-semibold text-accent-color/90 mb-4">MD Khan Bahadur Sadi</p>
-                        <p>
-                            I am a Software Developer currently pursuing a Bachelor’s degree in Computer Science and Engineering (CSE) at North Western University, Khulna. My focus is on designing and developing scalable software solutions that can be applied to real-world challenges.
-                        </p>
-                        <p>
-                            Alongside my academic studies, I am gradually exploring Machine Learning and AI-driven systems, with the goal of understanding how these technologies can be integrated into practical applications. I enjoy learning new tools and technologies, and I am committed to building solutions that are not only technically sound but also meaningful in solving everyday problems.
-                        </p>
-                        <div class="pt-4">
-                            <a href="contact.html" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-bg-deep bg-accent-color hover:bg-yellow-400 transition duration-300">
-                                <i class="fas fa-handshake mr-3"></i> Connect with me
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="personal-info" class="card p-8 md:p-12 rounded-3xl slide-in-left" data-delay="0.4">
-                <h2 class="text-4xl font-bold text-cyan-400 mb-8 section-title">Personal Details</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-lg text-white/90">
-                    <p>
-                        <i class="fas fa-user-alt text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Full Name:</span> Md Khan Bahadur Sadi
-                    </p>
-                    <p>
-                        <i class="fas fa-birthday-cake text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Date of Birth:</span> 15/06/2005 (NID)
-                    </p>
-                    <p class="md:col-span-2">
-                        <i class="fas fa-map-marker-alt text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Address:</span> 28, Motiakhali Main Road Shipyard, Khulna
-                    </p>
-                    <p>
-                        <i class="fas fa-flag text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Nationality:</span> Bangladeshi
-                    </p>
-                    <p>
-                        <i class="fas fa-tint text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Blood Group:</span> B+
-                    </p>
-                    <p>
-                        <i class="fas fa-male text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Gender:</span> Male
-                    </p>
-                    <p>
-                        <i class="fas fa-mosque text-blue-400 mr-3"></i>
-                        <span class="font-semibold">Religion:</span> Islam
-                    </p>
-                </div>
-            </section>
-            
-            <section id="education" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.6">
-                <h2 class="text-4xl font-bold text-green-400 mb-8 section-title">Academic History</h2>
-                <div class="overflow-x-auto shadow-xl rounded-xl">
-                    <table class="w-full text-left education-table">
-                        <thead class="bg-primary-color/90 text-white/90 uppercase text-sm">
-                            <tr>
-                                <th class="py-4 px-6 min-w-[150px]">Degree / Examination</th>
-                                <th class="py-4 px-6 min-w-[200px]">Institution / Board</th>
-                                <th class="py-4 px-6 min-w-[100px]">Year / Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-white/10">
-                            <tr class="bg-bg-medium/70 transition duration-300">
-                                <td class="py-4 px-6 font-medium text-accent-color">BSc in CSE</td>
-                                <td class="py-4 px-6">North Western University, Khulna</td>
-                                <td class="py-4 px-6 text-green-300 font-semibold">Running</td>
-                            </tr>
-                            <tr class="bg-bg-medium/70 transition duration-300">
-                                <td class="py-4 px-6 font-medium">HSC in Science</td>
-                                <td class="py-4 px-6">Jessore Board</td>
-                                <td class="py-4 px-6">2022</td>
-                            </tr>
-                            <tr class="bg-bg-medium/70 transition duration-300">
-                                <td class="py-4 px-6 font-medium">SSC in Science</td>
-                                <td class="py-4 px-6">Jessore Board</td>
-                                <td class="py-4 px-6">2020</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-    </div>
-    
-    <footer class="text-center py-6 mt-16 bg-bg-medium border-t border-white/10">
-        <p class="text-sm text-gray-400">&copy; 2025 Khan Bahadur Sadi. All Rights Reserved.</p>
-    </footer>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('.nav-link');
-            const sections = document.querySelectorAll('section');
-            const progressBar = document.querySelector('.progress-bar');
-            
-            function updateScrollProgress() {
-                const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrollPercent = (window.scrollY / totalHeight) * 100;
-                progressBar.style.width = scrollPercent + '%';
-            }
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"><span lang="bn">সাদি</span></div>
 
-            window.addEventListener('scroll', updateScrollProgress);
-            window.addEventListener('resize', updateScrollProgress);
-            updateScrollProgress();
-            
-            const observerOptions = {
-                root: null,
-                rootMargin: '-10% 0px -60% 0px',
-                threshold: 0.1 
-            };
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const targetId = entry.target.id;
-                    const correspondingLink = document.querySelector(`.nav-link[data-id="${targetId}"]`);
-                    
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(link => link.classList.remove('active'));
-                        if (correspondingLink) {
-                            correspondingLink.classList.add('active');
-                        }
-                        const delay = parseFloat(entry.target.getAttribute('data-delay') || 0);
-                        entry.target.style.animationDelay = `${delay}s`;
-                    }
-                });
-            }, observerOptions);
-            
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            const canvas = document.getElementById('background-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const numParticles = 40;
-            
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2 + 0.5;
-                    this.speedX = (Math.random() - 0.5) * 0.3;
-                    this.speedY = (Math.random() - 0.5) * 0.3;
-                    const hue = Math.floor(Math.random() * 40) + 210;
-                    const lightness = Math.floor(Math.random() * 20) + 70;
-                    this.color = `hsl(${hue}, 80%, ${lightness}%)`;
-                }
-                
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    
-                    if (this.x > canvas.width) this.x = 0;
-                    else if (this.x < 0) this.x = canvas.width;
-                    
-                    if (this.y > canvas.height) this.y = 0;
-                    else if (this.y < 0) this.y = canvas.height;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            function initParticles() {
-                particles = [];
-                for (let i = 0; i < numParticles; i++) {
-                    particles.push(new Particle());
-                }
-            }
-            
-            function connectParticles() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a; b < particles.length; b++) {
-                        const dx = particles[a].x - particles[b].x;
-                        const dy = particles[a].y - particles[b].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 120) {
-                            const opacity = 1 - distance / 120;
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.15})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-                
-                connectParticles();
-                requestAnimationFrame(animate);
-            }
-            
-            resizeCanvas();
-            initParticles();
-            animate();
-            
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initParticles();
-            });
-        });
-    </script>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="home.html"><span class="bn" lang="bn">সাদি</span><small>SADI<b>.</b></small></a>
+    <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><i></i></button>
+    <ul class="nav-links">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="big-bn" lang="bn" aria-hidden="true">খুলনা</div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-bn" lang="bn">আসসালামু আলাইকুম — আমি সাদি, খুলনা থেকে।</p>
+        <h1>
+          <span class="line"><span>Khan Bahadur</span></span>
+          <span class="line"><span class="grad">Sadi</span></span>
+        </h1>
+        <p class="role-line">I build <span class="role" data-roles="Bengali AI systems|multi-agent research tools|Flutter apps people use|games on real Khulna maps|evidence-grounded software">Bengali AI systems</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead">CSE student at North Western University, Khulna — on a <b>12 Projects in 12 Months</b> journey, shipping in public. Right now: training <b>BhashaForge</b>, a Bengali LLM, and building AI that shows its evidence instead of bluffing.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary magnetic" href="projects.html">See the projects <span class="arr">↗</span></a>
+          <a class="btn btn-ghost magnetic" href="contact.html">Connect with me</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 <b>Khulna, Bangladesh</b></span>
+          <span>🎓 <b>BSc in CSE — running</b></span>
+          <span>🌊 <b>Rupsha River</b></span>
+        </div>
+      </div>
+      <div class="portrait reveal reveal-r in">
+        <img src="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg"
+             onerror="this.onerror=null;this.src='https://placehold.co/640x736/0a5c3f/eafff3?text=Sadi'"
+             alt="Portrait of MD Khan Bahadur Sadi" width="640" height="736">
+        <div class="badge badge-a"><small>Now training</small>BhashaForge · 12/12</div>
+        <div class="badge badge-b"><small>Journey</small>12 Projects / 12 Months</div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Scroll</div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="bn" lang="bn">বাংলা AI</span><span>BhashaForge</span><span class="bn" lang="bn">সাক্ষ্য</span><span>LangGraph Agents</span><span class="bn" lang="bn">বর্ণবুনন</span><span>Flutter</span><span>FastAPI</span><span class="bn" lang="bn">বাপের রাস্তা</span><span>Python</span><span>Khulna → The World</span>
+      <span class="bn" lang="bn">বাংলা AI</span><span>BhashaForge</span><span class="bn" lang="bn">সাক্ষ্য</span><span>LangGraph Agents</span><span class="bn" lang="bn">বর্ণবুনন</span><span>Flutter</span><span>FastAPI</span><span class="bn" lang="bn">বাপের রাস্তা</span><span>Python</span><span>Khulna → The World</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow reveal">The journey so far</p>
+      <h2 class="sec-title reveal" style="--d:.08s">12 projects. 12 months.<br><span class="grad">One city, one language, zero bluffing.</span></h2>
+      <div class="stats" style="margin-top:2.4rem">
+        <div class="card stat reveal"><div class="num"><span data-count="12">0</span></div><p>Projects in the 12-in-12 journey — the final one, BhashaForge, is training now.</p></div>
+        <div class="card stat reveal" style="--d:.1s"><div class="num"><span data-count="3">0</span></div><p>Bengali-language AI builds: BornoBoonon, Shakkho &amp; BhashaForge.</p></div>
+        <div class="card stat reveal" style="--d:.2s"><div class="num"><span data-count="8">0</span><sup>+</sup></div><p>Featured builds on the projects page — from LLM training to a drivable Khulna.</p></div>
+        <div class="card stat reveal" style="--d:.3s"><div class="num"><span data-count="1">0</span></div><p>River that raised the builder — the Rupsha, Khulna. <span class="bn" lang="bn">রূপসা।</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + DETAILS -->
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div class="card panel reveal reveal-l">
+        <p class="eyebrow">Profile summary</p>
+        <h3 style="font-size:1.7rem;margin:.6rem 0 1rem">MD Khan Bahadur Sadi</h3>
+        <p style="color:var(--muted)">I am a software developer pursuing a Bachelor’s degree in Computer Science and Engineering (CSE) at <b style="color:var(--ink)">North Western University, Khulna</b>. My focus is designing and developing scalable software for real-world challenges.</p>
+        <p style="color:var(--muted);margin-top:1rem">What started as exploring Machine Learning and AI-driven systems became the main road: a Bengali language model trained from scratch, a multi-agent “evidence courtroom” that argues both sides of a claim, and now a full Bengali LLM training pipeline. I build solutions that are technically sound — and honest about what they don’t know yet.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem">
+          <a class="btn btn-primary magnetic" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        </div>
+      </div>
+      <div class="card panel reveal reveal-r">
+        <p class="eyebrow">Personal details</p>
+        <h3 style="font-size:1.7rem;margin:.6rem 0 1rem">The human behind the code</h3>
+        <dl class="rows">
+          <div class="row"><dt>Full name</dt><dd>Md Khan Bahadur Sadi</dd></div>
+          <div class="row"><dt>Date of birth</dt><dd>15/06/2005 (NID)</dd></div>
+          <div class="row"><dt>Address</dt><dd>28, Motiakhali Main Road Shipyard, Khulna</dd></div>
+          <div class="row"><dt>Nationality</dt><dd>Bangladeshi</dd></div>
+          <div class="row"><dt>Blood group</dt><dd>B+</dd></div>
+          <div class="row"><dt>Gender</dt><dd>Male</dd></div>
+          <div class="row"><dt>Religion</dt><dd>Islam</dd></div>
+          <div class="row"><dt>Favourite colours</dt><dd>Green &amp; white</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow reveal">Featured work</p>
+      <h2 class="sec-title reveal" style="--d:.08s">Latest from the <span class="grad">forge</span></h2>
+      <p class="sec-sub reveal" style="--d:.16s">The newest chapters of the 12-in-12 journey. Full list, older work and honest limitations live on the projects page.</p>
+      <div class="grid grid-3" style="margin-top:2.4rem">
+        <article class="card proj reveal" data-tilt>
+          <div class="top"><span class="no">12 / 12</span><span class="pill pill-live">Training now</span></div>
+          <h3>BhashaForge</h3>
+          <p>The capstone: continued pretraining + instruction tuning of a Bengali LLM — data forge, tokenizer audit, benchmarks, quantized serving. Training is in progress; results come when they’re real.</p>
+          <div class="tags"><span class="tag">QLoRA</span><span class="tag">TRL</span><span class="tag">Bengali LLM</span></div>
+          <a class="go" href="projects.html">Read more →</a>
+        </article>
+        <article class="card proj reveal" style="--d:.1s" data-tilt>
+          <div class="top"><span class="no">11 / 12</span><span class="pill pill-done">Shipped</span></div>
+          <h3><span class="bn" lang="bn">সাক্ষ্য</span> Shakkho</h3>
+          <p>A Bengali evidence-courtroom: planner, researcher, analyst, red-team and verifier agents argue every claim — supported, rejected, or honestly “insufficient” — with citations.</p>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/Shakkho" target="_blank" rel="noopener">GitHub ↗</a>
+        </article>
+        <article class="card proj reveal" style="--d:.2s" data-tilt>
+          <div class="top"><span class="no">FROM SCRATCH</span><span class="pill pill-done">Shipped</span></div>
+          <h3><span class="bn" lang="bn">বর্ণবুনন</span> BornoBoonon</h3>
+          <p>A Bengali language model woven from zero: byte-level BPE tokenizer and a 6.8M-parameter Transformer with hand-written NumPy backprop — no framework magic.</p>
+          <div class="tags"><span class="tag">Transformer</span><span class="tag">BPE</span><span class="tag">NumPy</span></div>
+          <a class="go" href="https://github.com/MdKhanBahadurSadi/BornoBoonon" target="_blank" rel="noopener">GitHub ↗</a>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:2.4rem" class="reveal">
+        <a class="btn btn-ghost magnetic" href="projects.html">All projects, including the early ones <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + TIMELINE -->
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div class="card panel reveal reveal-l">
+        <p class="eyebrow">Academic history</p>
+        <h3 style="font-size:1.7rem;margin:.6rem 0 1.2rem">Education</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Degree</th><th>Institution / Board</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>BSc in CSE</td><td>North Western University, Khulna</td><td><span class="pill pill-live">Running</span></td></tr>
+              <tr><td>HSC in Science</td><td>Jessore Board</td><td>2022</td></tr>
+              <tr><td>SSC in Science</td><td>Jessore Board</td><td>2020</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card panel reveal reveal-r">
+        <p class="eyebrow">The road</p>
+        <h3 style="font-size:1.7rem;margin:.6rem 0 1.4rem">Milestones</h3>
+        <div class="timeline">
+          <div class="t-item"><span class="yr">2020</span><h4>SSC — Jessore Board</h4><p>Science stream, Khulna.</p></div>
+          <div class="t-item"><span class="yr">2022</span><h4>HSC — Jessore Board</h4><p>Then into CSE at North Western University.</p></div>
+          <div class="t-item"><span class="yr">NOW</span><h4>12 Projects in 12 Months</h4><p>Apps, agents, games on the real Khulna map — and a Bengali LLM in the forge.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTTO -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card motto reveal">
+        <p class="eyebrow" style="justify-content:center">Life motto</p>
+        <blockquote style="margin-top:1.2rem">“Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds.”</blockquote>
+        <cite>Surah Al-An‘am · 6:162</cite>
+        <p class="sub">Follow the Qur’an and Sunnah in every aspect of life.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="big" lang="bn">সাদি</div>
+        <p>MD Khan Bahadur Sadi — building Bengali AI from Khulna, on the banks of the Rupsha.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:khanbahadursadi@gmail.com">khanbahadursadi@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Khan Bahadur Sadi. All rights reserved.</span>
+      <span class="bn" lang="bn">খুলনা থেকে, ভালোবাসা সহ।</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
 </body>
 </html>
-
-

@@ -1,400 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Khan Bahadur Sadi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></link>
-    <style>
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #3b82f6;
-            --accent-color: #fcd34d;
-            --text-color-light: #e0e7ff;
-            --bg-deep: #0f172a;
-            --bg-medium: #1e293b;
-            --card-bg: rgba(30, 41, 59, 0.7);
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            
-            background: radial-gradient(circle at top left, #1e3a8a 0%, #1e293b 80%);
-            color: var(--text-color-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-        
-        #background-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-        
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            color: var(--text-color-light);
-            font-weight: 500;
-            position: relative;
-        }
-        
-        .nav-link:hover {
-            color: var(--accent-color);
-            background-color: rgba(252, 211, 77, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        .nav-link.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.5);
-            font-weight: 600;
-            transform: translateY(-1px);
-        }
-        
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 1.5rem;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        .contact-item {
-            border-left: 4px solid var(--primary-color);
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover {
-            border-left-color: var(--accent-color);
-            background-color: rgba(79, 70, 229, 0.1);
-        }
-
-        .section-title {
-            position: relative;
-            display: inline-block;
-            color: var(--accent-color);
-            padding-bottom: 0.75rem;
-        }
-        
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
-            border-radius: 4px;
-            transform-origin: left;
-            animation: underline-grow 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        
-        @keyframes underline-grow {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-        
-        .fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        
-        @keyframes fade-in-up {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .slide-in-left {
-            animation: slide-in-left 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        
-        @keyframes slide-in-left {
-            from { opacity: 0; transform: translateX(-40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #a5b4fc, #9333ea, #fcd34d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Khan Bahadur Sadi</title>
+<meta name="description" content="Reach Sadi: khanbahadursadi@gmail.com, WhatsApp, Telegram, GitHub, LinkedIn and Facebook. Based in Khulna, Bangladesh.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Khan Bahadur Sadi">
+<meta property="og:description" content="Let's discuss your project or opportunity. I'm always open to new challenges.">
+<meta property="og:url" content="https://www.mdkhanbahadursadi.ami.bd/contact.html">
+<meta property="og:image" content="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04120c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2304120c'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%233dffb0' font-family='sans-serif' font-weight='bold'%3E%E0%A6%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <canvas id="background-canvas"></canvas>
-    
-    <div class="container mx-auto p-4 md:p-8 flex-grow">
-        <nav class="flex justify-center items-center py-4 mb-10 rounded-xl px-4 bg-bg-medium bg-opacity-90 backdrop-blur-xl shadow-2xl sticky top-4 z-40 transition-all duration-300" id="main-nav">
-            <ul class="flex space-x-1 sm:space-x-3 flex-wrap justify-center text-sm md:text-base">
-                <li><a href="home.html" class="nav-link" data-id="about">
-                    <i class="fas fa-id-card"></i>
-                    <span>About</span>
-                </a></li>
-                <li><a href="preferences.html" class="nav-link" data-id="personal-info">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Personal Preferences</span>
-                </a></li>
-                <li><a href="skills.html" class="nav-link" data-id="education">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Skills</span>
-                </a></li>
-                <li><a href="projects.html" class="nav-link" data-id="projects">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>Projects</span>
-                </a></li>
-                <li><a href="contact.html" class="nav-link active" data-id="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a></li>
-            </ul>
-        </nav>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"><span lang="bn">সাদি</span></div>
 
-        <header class="text-center py-16 px-4 rounded-3xl shadow-3xl bg-gradient-to-br from-purple-800/80 to-indigo-900/80 mb-16 fade-in-up" data-delay="0.2">
-            <h1 class="text-6xl md:text-8xl font-extrabold text-white leading-tight mb-4 tracking-tight">
-                <span class="gradient-text">Reach Out and Connect</span>
-            </h1>
-            <p class="text-xl md:text-3xl text-indigo-200">
-                Let's discuss your project or opportunity. I'm always open to new challenges.
-            </p>
-        </header>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="home.html"><span class="bn" lang="bn">সাদি</span><small>SADI<b>.</b></small></a>
+    <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><i></i></button>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="preferences.html">Preferences</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
 
-        <main class="space-y-12">
-            
-            <section id="contact-info" class="card p-8 md:p-12 rounded-3xl slide-in-left" data-delay="0.4">
-                <h2 class="text-4xl font-bold mb-10 section-title"><i class="fas fa-headset mr-2"></i> Get In Touch</h2>
-                
-                <div class="grid md:grid-cols-2 gap-6 lg:gap-10">
-                    
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg">
-                        <div class="flex items-start space-x-4">
-                            <i class="fas fa-envelope text-3xl text-red-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-red-300 mb-1">Gmail</h3>
-                                <a href="mailto:khanbahadursadi@gmail.com" class="text-lg text-gray-200 hover:text-accent-color transition duration-300 break-all">khanbahadursadi@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg">
-                        <div class="flex items-start space-x-4">
-                            <i class="fas fa-phone-alt text-3xl text-blue-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-blue-300 mb-1">Cell Number 1 (Primary)</h3>
-                                <a href="tel:01320634246" class="text-lg text-gray-200 hover:text-accent-color transition duration-300">01320634246</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg">
-                        <div class="flex items-start space-x-4">
-                            <i class="fas fa-mobile-alt text-3xl text-blue-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-blue-300 mb-1">Cell Number 2 (Secondary)</h3>
-                                <a href="tel:01568686329" class="text-lg text-gray-200 hover:text-accent-color transition duration-300">01568686329</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg">
-                        <div class="flex items-start space-x-4">
-                            <i class="fab fa-facebook text-3xl text-indigo-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-indigo-300 mb-1">Facebook</h3>
-                                <a href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" class="text-lg text-gray-200 hover:text-accent-color transition duration-300 break-all">MuhammadKhanBahadurSadi</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="messaging-apps" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.6">
-                <h2 class="text-4xl font-bold mb-10 section-title"><i class="fas fa-comment-dots mr-2"></i> Instant Messaging</h2>
-                
-                <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-                    
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg border-primary-color">
-                        <div class="flex items-start space-x-4">
-                            <i class="fab fa-whatsapp text-3xl text-green-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-green-300 mb-1">WhatsApp</h3>
-                                <a href="https://wa.me/01320634246" target="_blank" class="text-lg text-gray-200 hover:text-accent-color transition duration-300">01320634246</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg border-primary-color">
-                        <div class="flex items-start space-x-4">
-                            <i class="fab fa-telegram-plane text-3xl text-sky-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-sky-300 mb-1">Telegram</h3>
-                                <a href="https://t.me/01320634246" target="_blank" class="text-lg text-gray-200 hover:text-accent-color transition duration-300">01320634246</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item p-5 rounded-xl bg-bg-medium shadow-lg border-primary-color">
-                        <div class="flex items-start space-x-4">
-                            <i class="fas fa-video text-3xl text-pink-400 mt-1"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-pink-300 mb-1">IMO</h3>
-                                <span class="text-lg text-gray-200">01320634246</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="ghost-bn" lang="bn" aria-hidden="true">যোগাযোগ</div>
+      <p class="eyebrow reveal in">Contact</p>
+      <h1 class="reveal in" style="--d:.08s">Reach out &amp;<br><span class="grad">connect.</span></h1>
+      <p class="lead reveal in" style="--d:.16s">Let’s discuss your project or opportunity. I’m always open to new challenges — <span class="bn" lang="bn">বাংলায় লিখলেও চলবে।</span></p>
     </div>
-    
-    <footer class="text-center py-6 mt-16 bg-bg-medium border-t border-white/10">
-        <p class="text-sm text-gray-400">&copy; 2025 Khan Bahadur Sadi. All Rights Reserved.</p>
-    </footer>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('section, header');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px 0px -10% 0px',
-                threshold: 0.1
-            };
-            
-            const animationObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = 1;
-                        entry.target.style.animationDelay = `${parseFloat(entry.target.getAttribute('data-delay') || 0)}s`;
-                        entry.target.classList.add('animated');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+  </div>
 
-            sections.forEach(section => {
-                animationObserver.observe(section);
-            });
+  <section style="padding-top:2.5rem">
+    <div class="wrap">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h2 class="sec-title reveal" style="--d:.08s;font-size:clamp(1.9rem,4vw,2.7rem)">Direct lines</h2>
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="card contact-card reveal">
+          <div class="ico" aria-hidden="true">@</div>
+          <div>
+            <h3>Gmail</h3>
+            <a href="mailto:khanbahadursadi@gmail.com">khanbahadursadi@gmail.com</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="khanbahadursadi@gmail.com">Copy</button>
+        </div>
+        <div class="card contact-card reveal" style="--d:.06s">
+          <div class="ico gold-ico" aria-hidden="true">☎</div>
+          <div>
+            <h3>Cell — Primary</h3>
+            <a href="tel:+8801320634246">01320634246</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="01320634246">Copy</button>
+        </div>
+        <div class="card contact-card reveal">
+          <div class="ico" aria-hidden="true">☎</div>
+          <div>
+            <h3>Cell — Secondary</h3>
+            <a href="tel:+8801568686329">01568686329</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="01568686329">Copy</button>
+        </div>
+        <div class="card contact-card reveal" style="--d:.06s">
+          <div class="ico gold-ico" aria-hidden="true">⌂</div>
+          <div>
+            <h3>Base</h3>
+            <span class="val">28, Motiakhali Main Road Shipyard, Khulna, Bangladesh</span>
+          </div>
+        </div>
+      </div>
 
-            const canvas = document.getElementById('background-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const numParticles = 40;
-            
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2 + 0.5;
-                    this.speedX = (Math.random() - 0.5) * 0.3;
-                    this.speedY = (Math.random() - 0.5) * 0.3;
-                    const hue = Math.floor(Math.random() * 40) + 210;
-                    const lightness = Math.floor(Math.random() * 20) + 70;
-                    this.color = `hsl(${hue}, 80%, ${lightness}%)`;
-                }
-                
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    
-                    if (this.x > canvas.width) this.x = 0;
-                    else if (this.x < 0) this.x = canvas.width;
-                    
-                    if (this.y > canvas.height) this.y = 0;
-                    else if (this.y < 0) this.y = canvas.height;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            function initParticles() {
-                particles = [];
-                for (let i = 0; i < numParticles; i++) {
-                    particles.push(new Particle());
-                }
-            }
-            
-            function connectParticles() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a; b < particles.length; b++) {
-                        const dx = particles[a].x - particles[b].x;
-                        const dy = particles[a].y - particles[b].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 120) {
-                            const opacity = 1 - distance / 120;
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.15})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-                
-                connectParticles();
-                requestAnimationFrame(animate);
-            }
-            
-            resizeCanvas();
-            initParticles();
-            animate();
-            
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initParticles();
-            });
-        });
-    </script>
+      <p class="eyebrow reveal" style="margin-top:3.5rem">Instant messaging &amp; social</p>
+      <h2 class="sec-title reveal" style="--d:.08s;font-size:clamp(1.9rem,4vw,2.7rem)">Where I actually reply</h2>
+      <div class="grid grid-3" style="margin-top:2rem">
+        <a class="card contact-card reveal" href="https://wa.me/8801320634246" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">W</div>
+          <div><h3>WhatsApp</h3><span class="val">01320634246 ↗</span></div>
+        </a>
+        <a class="card contact-card reveal" style="--d:.06s" href="https://t.me/+8801320634246" target="_blank" rel="noopener">
+          <div class="ico" aria-hidden="true">✈</div>
+          <div><h3>Telegram</h3><span class="val">01320634246 ↗</span></div>
+        </a>
+        <div class="card contact-card reveal" style="--d:.12s">
+          <div class="ico" aria-hidden="true">◉</div>
+          <div><h3>IMO</h3><span class="val">01320634246</span></div>
+        </div>
+        <a class="card contact-card reveal" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">
+          <div class="ico gold-ico" aria-hidden="true">⌥</div>
+          <div><h3>GitHub</h3><span class="val">MdKhanBahadurSadi ↗</span></div>
+        </a>
+        <a class="card contact-card reveal" style="--d:.06s" href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">
+          <div class="ico gold-ico" aria-hidden="true">in</div>
+          <div><h3>LinkedIn</h3><span class="val">khanbahadursadi ↗</span></div>
+        </a>
+        <a class="card contact-card reveal" style="--d:.12s" href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" rel="noopener">
+          <div class="ico gold-ico" aria-hidden="true">f</div>
+          <div><h3>Facebook</h3><span class="val">MuhammadKhanBahadurSadi ↗</span></div>
+        </a>
+      </div>
+
+      <div class="card big-cta reveal" style="margin-top:3rem">
+        <p class="eyebrow" style="justify-content:center">Have an idea?</p>
+        <h2 style="margin-top:.8rem">Let’s build it <span class="grad">honestly.</span></h2>
+        <p>AI product, Flutter app, Bengali-language system — or just want to talk about the 12-in-12 journey? One message is enough.</p>
+        <a class="btn btn-primary magnetic" href="mailto:khanbahadursadi@gmail.com">Write an email <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="big" lang="bn">সাদি</div>
+        <p>MD Khan Bahadur Sadi — building Bengali AI from Khulna, on the banks of the Rupsha.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:khanbahadursadi@gmail.com">khanbahadursadi@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Khan Bahadur Sadi. All rights reserved.</span>
+      <span class="bn" lang="bn">খুলনা থেকে, ভালোবাসা সহ।</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
 </body>
 </html>

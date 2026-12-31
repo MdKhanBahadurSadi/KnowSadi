@@ -1,560 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khan Bahadur Sadi - Personal Preferences</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></link>
-    <style>
-        :root {
-            --primary-color: #4f46e5;
-            --secondary-color: #3b82f6;
-            --accent-color: #fcd34d;
-            --text-color-light: #e0e7ff;
-            --bg-deep: #0f172a;
-            --bg-medium: #1e293b;
-            --card-bg: rgba(30, 41, 59, 0.7);
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #1e3a8a 0%, #1e293b 80%);
-            color: var(--text-color-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            z-index: 50;
-        }
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--accent-color));
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-        #background-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1rem;
-            position: relative;
-            z-index: 1;
-        }
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            color: var(--text-color-light);
-            font-weight: 500;
-            position: relative;
-        }
-        .nav-link:hover {
-            color: var(--accent-color);
-            background-color: rgba(252, 211, 77, 0.1);
-            transform: translateY(-2px);
-        }
-        .nav-link.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.5);
-            font-weight: 600;
-            transform: translateY(-1px);
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 1.5rem;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-        }
-        .section-title {
-            position: relative;
-            display: inline-block;
-            color: var(--accent-color);
-            padding-bottom: 0.75rem;
-        }
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
-            border-radius: 4px;
-            transform-origin: left;
-            animation: underline-grow 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        @keyframes underline-grow {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-        .fade-in-up {
-            animation: fade-in-up 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        @keyframes fade-in-up {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .slide-in-left {
-            animation: slide-in-left 0.8s ease-out forwards;
-            opacity: 0;
-        }
-        @keyframes slide-in-left {
-            from { opacity: 0; transform: translateX(-40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        .rotate-in {
-            animation: rotate-in 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        @keyframes rotate-in {
-            from {
-                opacity: 0;
-                transform: rotate(-1deg) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: rotate(0deg) scale(1);
-            }
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #a5b4fc, #9333ea, #fcd34d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .hero-subtitle {
-            display: inline-block;
-            font-weight: 400;
-            color: var(--text-color-light);
-            opacity: 0.8;
-            overflow: hidden;
-            border-right: 3px solid var(--accent-color);
-            white-space: nowrap;
-            margin: 0 auto;
-            
-            animation: typing 3.5s steps(48, end) 1s forwards, blink-caret 0.75s step-end infinite;
-            width: 0;
-        }
-        
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: var(--accent-color) }
-        }
-        .floating {
-            animation: floating 6s ease-in-out infinite;
-        }
-        @keyframes floating {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-        /* Custom styles for preferences list items */
-        .pref-item {
-            display: flex;
-            align-items: start;
-            padding: 0.75rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .pref-item-label {
-            font-weight: 600;
-            color: var(--accent-color);
-            width: 35%; /* Fixed width for label on desktop */
-            min-width: 150px;
-        }
-        .pref-item-value {
-            flex-grow: 1;
-            color: var(--text-color-light);
-        }
-        @media (max-width: 768px) {
-            .pref-item {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .pref-item-label {
-                width: 100%;
-                margin-bottom: 0.25rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Preferences — Khan Bahadur Sadi</title>
+<meta name="description" content="Sadi's philosophy, beliefs, tastes and hobbies — the human behind the code. Life motto: Surah Al-An'am 6:162.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Preferences — Khan Bahadur Sadi">
+<meta property="og:description" content="A glimpse into my thoughts, tastes, and hobbies.">
+<meta property="og:url" content="https://www.mdkhanbahadursadi.ami.bd/preferences.html">
+<meta property="og:image" content="https://i.postimg.cc/fyL859n0/472004557-958020379582441-8585343648080228898-n.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04120c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2304120c'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='%233dffb0' font-family='sans-serif' font-weight='bold'%3E%E0%A6%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <div id="scroll-progress">
-        <div class="progress-bar"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"><span lang="bn">সাদি</span></div>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="home.html"><span class="bn" lang="bn">সাদি</span><small>SADI<b>.</b></small></a>
+    <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><i></i></button>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="preferences.html" class="active">Preferences</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="apps.html">Apps</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="ghost-bn" lang="bn" aria-hidden="true">মন</div>
+      <p class="eyebrow reveal in">Personal preferences</p>
+      <h1 class="reveal in" style="--d:.08s">The human<br><span class="grad">behind the code.</span></h1>
+      <p class="lead reveal in" style="--d:.16s">A glimpse into my thoughts, tastes, and hobbies — unfiltered, exactly as I wrote them.</p>
     </div>
-    <canvas id="background-canvas"></canvas>
-    
-    <div class="container mx-auto p-4 md:p-8 flex-grow">
-        <nav class="flex justify-center items-center py-4 mb-10 rounded-xl px-4 bg-bg-medium bg-opacity-90 backdrop-blur-xl shadow-2xl sticky top-4 z-40 transition-all duration-300" id="main-nav">
-            <ul class="flex space-x-1 sm:space-x-3 flex-wrap justify-center text-sm md:text-base">
-                <li><a href="index.html" class="nav-link" data-id="about">
-                    <i class="fas fa-id-card"></i>
-                    <span>About</span>
-                </a></li>
-                <!-- ACTIVE link for this page -->
-                <li><a href="preferences.html" class="nav-link active" data-id="personal-info">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Personal Preferences</span>
-                </a></li>
-                <li><a href="skills.html" class="nav-link" data-id="education">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Skills</span>
-                </a></li>
-                <li><a href="projects.html" class="nav-link" data-id="projects">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>Projects</span>
-                </a></li>
-                <li><a href="contact.html" class="nav-link" data-id="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contact</span>
-                </a></li>
-            </ul>
-        </nav>
-        
-        <header class="text-center py-16 px-4 rounded-3xl shadow-3xl bg-gradient-to-br from-indigo-800/80 to-blue-900/80 mb-16 rotate-in">
-            <h1 class="text-6xl md:text-8xl font-extrabold text-white leading-tight mb-4 tracking-tight">
-                <span class="gradient-text">My Personal Preferences</span>
-            </h1>
-            <p class="text-xl md:text-3xl text-indigo-200">
-                <span class="hero-subtitle">A glimpse into my thoughts, tastes, and hobbies.</span>
-            </p>
-        </header>
-        
-        <main class="space-y-16">
-            
-            
-            <section id="beliefs" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.2">
-                <h2 class="text-4xl font-bold mb-8 section-title text-purple-400">Philosophy & Beliefs</h2>
-                <div class="space-y-4">
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-bolt text-yellow-400 mr-2"></i> Life Motto:</span>
-                        <span class="pref-item-value">Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds. (Surah Al-An'am 6:162)</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-compass text-yellow-400 mr-2"></i> Personal Philosophy:</span>
-                        <span class="pref-item-value">Follow the Qur’an and Sunnah in every aspect of life</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-gavel text-yellow-400 mr-2"></i> Political Thinking:</span>
-                        <span class="pref-item-value">Justice, honesty, and governance based on Islamic principles</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-moon text-yellow-400 mr-2"></i> Religious Beliefs:</span>
-                        <span class="pref-item-value">Follows the core teachings of Islam</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-heart text-yellow-400 mr-2"></i> Favorite Person:</span>
-                        <span class="pref-item-value">Prophet Muhammad (ﷺ)</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-star text-yellow-400 mr-2"></i> Role Model:</span>
-                        <span class="pref-item-value">Prophet Muhammad (ﷺ)</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-thumbs-down text-yellow-400 mr-2"></i> Person I Dislike:</span>
-                        <span class="pref-item-value">Namrud, Amr ibn Hisham, Ramesses II, Sheikh Hasina</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-skull text-yellow-400 mr-2"></i> Greatest Enemy:</span>
-                        <span class="pref-item-value">Nafs (self-desires) and Shaytan (Satan)</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-exclamation-triangle text-yellow-400 mr-2"></i> Biggest Fear:</span>
-                        <span class="pref-item-value">Displeasing Allah and failing in the Hereafter</span>
-                    </div>
-                    <div class="pref-item border-b-0">
-                        <span class="pref-item-label"><i class="fas fa-target text-yellow-400 mr-2"></i> Purpose of Life:</span>
-                        <span class="pref-item-value">To worship Allah (SWT) and strive for Jannah</span>
-                    </div>
-                </div>
-            </section>
-            
-            
-            <section id="food" class="card p-8 md:p-12 rounded-3xl slide-in-left" data-delay="0.4">
-                <h2 class="text-4xl font-bold mb-8 section-title text-orange-400">Food and Drink</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-utensils text-green-400 mr-2"></i> Favorite Food:</span>
-                        <span class="pref-item-value">Every halal food without Mula</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-apple-alt text-green-400 mr-2"></i> Favorite Fruit:</span>
-                        <span class="pref-item-value">Every halal fruit</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-fish text-green-400 mr-2"></i> Favorite Fish:</span>
-                        <span class="pref-item-value">Every halal fish</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-trash-alt text-green-400 mr-2"></i> Disliked Food:</span>
-                        <span class="pref-item-value">Nai</span>
-                    </div>
-                    <div class="pref-item border-b-0">
-                        <span class="pref-item-label"><i class="fas fa-cocktail text-green-400 mr-2"></i> Favorite Beverage:</span>
-                        <span class="pref-item-value">Nabeez</span>
-                    </div>
-                </div>
-            </section>
+  </div>
 
-            <!-- Lifestyle and Preferences Section -->
-            <section id="lifestyle" class="card p-8 md:p-12 rounded-3xl fade-in-up" data-delay="0.6">
-                <h2 class="text-4xl font-bold mb-8 section-title text-cyan-400">Lifestyle and Preferences</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-palette text-blue-400 mr-2"></i> Favorite Color:</span>
-                        <span class="pref-item-value">Green, White</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-map-pin text-blue-400 mr-2"></i> Favorite Place:</span>
-                        <span class="pref-item-value">Rupsha River</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-cloud-showers-heavy text-blue-400 mr-2"></i> Favorite Season:</span>
-                        <span class="pref-item-value">Rainy Season</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-shoe-prints text-blue-400 mr-2"></i> Places Enjoyed Visiting:</span>
-                        <span class="pref-item-value">Rupsha River</span>
-                    </div>
-                    <div class="pref-item border-b-0">
-                        <span class="pref-item-label"><i class="fas fa-tshirt text-blue-400 mr-2"></i> Preferred Clothing:</span>
-                        <span class="pref-item-value">Lungi, Full sleeve shirt</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Entertainment and Hobbies Section -->
-            <section id="hobbies" class="card p-8 md:p-12 rounded-3xl slide-in-left" data-delay="0.8">
-                <h2 class="text-4xl font-bold mb-8 section-title text-pink-400">Entertainment and Hobbies</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-book-open text-red-400 mr-2"></i> Favorite Book:</span>
-                        <span class="pref-item-value">Kitabuz Zuhd</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-pen-nib text-red-400 mr-2"></i> Favorite Author:</span>
-                        <span class="pref-item-value">Motiur Rahman Rentu</span>
-                    </div>
-                    <div class="pref-item">
-                        <span class="pref-item-label"><i class="fas fa-bullseye text-red-400 mr-2"></i> Favorite Sport:</span>
-                        <span class="pref-item-value">Archery</span>
-                    </div>
-                    <div class="pref-item border-b-0">
-                        <span class="pref-item-label"><i class="fas fa-bed text-red-400 mr-2"></i> Hobbies:</span>
-                        <span class="pref-item-value">Sleeping</span>
-                    </div>
-                </div>
-            </section>
-        </main>
+  <section style="padding-top:2.5rem;padding-bottom:0">
+    <div class="wrap">
+      <div class="card motto reveal">
+        <p class="eyebrow" style="justify-content:center">Life motto</p>
+        <blockquote style="margin-top:1.2rem">“Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds.”</blockquote>
+        <cite>Surah Al-An‘am · 6:162</cite>
+        <p class="sub">Personal philosophy: follow the Qur’an and Sunnah in every aspect of life.</p>
+      </div>
     </div>
-    
-    <footer class="text-center py-6 mt-16 bg-bg-medium border-t border-white/10">
-        <p class="text-sm text-gray-400">&copy; 2025 Khan Bahadur Sadi. All Rights Reserved.</p>
-    </footer>
-    
-    <script>
-        // --- START OF COMMON JAVASCRIPT ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('.nav-link');
-            // Updated sections to match the IDs in this file
-            const sections = document.querySelectorAll('#beliefs, #food, #lifestyle, #hobbies');
-            const progressBar = document.querySelector('.progress-bar');
-            
-            function updateScrollProgress() {
-                const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                const scrollPercent = (window.scrollY / totalHeight) * 100;
-                progressBar.style.width = scrollPercent + '%';
-            }
+  </section>
 
-            window.addEventListener('scroll', updateScrollProgress);
-            window.addEventListener('resize', updateScrollProgress);
-            updateScrollProgress();
-            
-            // Intersection Observer for Section Highlighting and Animation
-            const observerOptions = {
-                root: null,
-                rootMargin: '-10% 0px -60% 0px', // Adjust margin to activate link when section is clearly visible
-                threshold: 0.1 
-            };
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const targetId = entry.target.id;
-                    const correspondingLink = document.querySelector(`.nav-link[data-id="${targetId}"]`);
-                    
-                    if (entry.isIntersecting) {
-                        // Remove active class from all links
-                        navLinks.forEach(link => link.classList.remove('active'));
-                        
-                        // Set the current page's link to active (based on URL/data-id)
-                        const currentPageLink = document.querySelector('.nav-link[href="preferences.html"]');
-                        if (currentPageLink) {
-                            currentPageLink.classList.add('active');
-                        }
+  <section>
+    <div class="wrap">
+      <p class="eyebrow reveal">Philosophy &amp; beliefs</p>
+      <h2 class="sec-title reveal" style="--d:.08s">What I stand on</h2>
+      <div class="pref-grid" style="margin-top:2rem">
+        <div class="card pref reveal" data-tilt><p class="k">Purpose of life</p><p class="v">To worship Allah (SWT) and strive for Jannah</p></div>
+        <div class="card pref reveal" style="--d:.06s" data-tilt><p class="k">Religious beliefs</p><p class="v">Follows the core teachings of Islam</p></div>
+        <div class="card pref reveal" style="--d:.12s" data-tilt><p class="k">Favourite person &amp; role model</p><p class="v">Prophet Muhammad (ﷺ)</p></div>
+        <div class="card pref reveal" data-tilt><p class="k">Political thinking</p><p class="v">Justice, honesty, and governance based on Islamic principles</p></div>
+        <div class="card pref reveal" style="--d:.06s" data-tilt><p class="k">Greatest enemy</p><p class="v">Nafs (self-desires) and Shaytan (Satan)</p></div>
+        <div class="card pref reveal" style="--d:.12s" data-tilt><p class="k">Biggest fear</p><p class="v">Displeasing Allah and failing in the Hereafter</p></div>
+        <div class="card pref reveal" data-tilt><p class="k">Persons I dislike</p><p class="v">Namrud, Amr ibn Hisham, Ramesses II, Sheikh Hasina</p></div>
+        <div class="card pref reveal" style="--d:.06s" data-tilt><p class="k">Standing with</p><p class="v">Palestine <small>That verification page wasn’t a joke.</small></p></div>
+      </div>
+    </div>
+  </section>
 
-                        // Apply animation delay
-                        const delay = parseFloat(entry.target.getAttribute('data-delay') || 0);
-                        entry.target.style.animationDelay = `${delay}s`;
-                    }
-                });
-            }, observerOptions);
-            
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // Background Canvas Animation
-            const canvas = document.getElementById('background-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const numParticles = 40;
-            
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2 + 0.5;
-                    this.speedX = (Math.random() - 0.5) * 0.3;
-                    this.speedY = (Math.random() - 0.5) * 0.3;
-                    const hue = Math.floor(Math.random() * 40) + 210;
-                    const lightness = Math.floor(Math.random() * 20) + 70;
-                    this.color = `hsl(${hue}, 80%, ${lightness}%)`;
-                }
-                
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    
-                    if (this.x > canvas.width) this.x = 0;
-                    else if (this.x < 0) this.x = canvas.width;
-                    
-                    if (this.y > canvas.height) this.y = 0;
-                    else if (this.y < 0) this.y = canvas.height;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            function initParticles() {
-                particles = [];
-                for (let i = 0; i < numParticles; i++) {
-                    particles.push(new Particle());
-                }
-            }
-            
-            function connectParticles() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a; b < particles.length; b++) {
-                        const dx = particles[a].x - particles[b].x;
-                        const dy = particles[a].y - particles[b].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 120) {
-                            const opacity = 1 - distance / 120;
-                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.15})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-                
-                connectParticles();
-                requestAnimationFrame(animate);
-            }
-            
-            resizeCanvas();
-            initParticles();
-            animate();
-            
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initParticles();
-            });
+  <section style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow reveal">Lifestyle</p>
+        <h2 class="sec-title reveal" style="--d:.08s;font-size:clamp(1.9rem,4vw,2.7rem)">Green, white &amp; the Rupsha</h2>
+        <div class="pref-grid" style="margin-top:1.6rem">
+          <div class="card pref reveal"><p class="k">Favourite colours</p><p class="v">Green, White</p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Favourite place</p><p class="v">Rupsha River <small class="bn" lang="bn">রূপসা নদী, খুলনা</small></p></div>
+          <div class="card pref reveal"><p class="k">Favourite season</p><p class="v">Rainy season</p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Places enjoyed visiting</p><p class="v">Rupsha River</p></div>
+          <div class="card pref reveal"><p class="k">Preferred clothing</p><p class="v">Lungi, full sleeve shirt</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Food, books &amp; hobbies</p>
+        <h2 class="sec-title reveal" style="--d:.08s;font-size:clamp(1.9rem,4vw,2.7rem)">Simple tastes</h2>
+        <div class="pref-grid" style="margin-top:1.6rem">
+          <div class="card pref reveal"><p class="k">Favourite food</p><p class="v">Every halal food <small>…without Mula (radish).</small></p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Favourite fruit &amp; fish</p><p class="v">Every halal fruit, every halal fish</p></div>
+          <div class="card pref reveal"><p class="k">Disliked food</p><p class="v">Nai <small>None. Really.</small></p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Favourite beverage</p><p class="v">Nabeez</p></div>
+          <div class="card pref reveal"><p class="k">Favourite book</p><p class="v">Kitabuz Zuhd</p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Favourite author</p><p class="v">Motiur Rahman Rentu</p></div>
+          <div class="card pref reveal"><p class="k">Favourite sport</p><p class="v">Archery 🏹</p></div>
+          <div class="card pref reveal" style="--d:.06s"><p class="k">Hobbies</p><p class="v">Sleeping 😴 <small>Between builds, obviously.</small></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-            // Fallback for non-intersection-observer sections (for nav bar logic)
-            // Ensure the correct link is active if not scrolling
-            const updateActiveLink = () => {
-                let currentActiveLink = null;
-                // Check which section is in view
-                sections.forEach(section => {
-                    const rect = section.getBoundingClientRect();
-                    // Simple check if the section is within the top half of the viewport
-                    if (rect.top >= 0 && rect.top < window.innerHeight / 2) {
-                        currentActiveLink = document.querySelector(`.nav-link[data-id="${section.id}"]`);
-                    }
-                });
-
-                if (currentActiveLink) {
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    currentActiveLink.classList.add('active');
-                } else {
-                    // Default to the first link if nothing is intersecting
-                    document.querySelector('.nav-link[href="preferences.html"]').classList.add('active');
-                }
-            };
-            
-            window.addEventListener('scroll', updateActiveLink);
-            updateActiveLink(); // Initial check
-
-        });
-        // --- END OF COMMON JAVASCRIPT ---
-    </script>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="big" lang="bn">সাদি</div>
+        <p>MD Khan Bahadur Sadi — building Bengali AI from Khulna, on the banks of the Rupsha.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="apps.html">Apps</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/MdKhanBahadurSadi" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/khanbahadursadi/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://facebook.com/MuhammadKhanBahadurSadi" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:khanbahadursadi@gmail.com">khanbahadursadi@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Khan Bahadur Sadi. All rights reserved.</span>
+      <span class="bn" lang="bn">খুলনা থেকে, ভালোবাসা সহ।</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
 </body>
 </html>
